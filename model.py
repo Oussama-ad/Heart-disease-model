@@ -5,7 +5,7 @@ import pandas as pd
 import numpy as np 
 import matplotlib.pyplot as plt
 from sklearn.preprocessing import StandardScaler # we use it to scale the features so that they have the same range and we dont fear that a feautre may dominate the others.
-
+from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay # we use it to display the confusion matrix
 
 
 model = LogisticRegression() # we create an instance of the logistic regression model
@@ -39,4 +39,13 @@ X_train,X_test,Y_train,Y_test = train_test_split(x_scaled,y,test_size=0.25,rando
 #now we train the model 
 model.fit(X_train,Y_train) # we fit the model to the training data
 accuracy= model.score(X_test,Y_test) # we calculate the accuracy of the model on the test data
-print("Accuracy: ",accuracy) # we display the accuracy of the model
+print("Accuracy: ",round(accuracy*100,2),"%") # we display the accuracy of the model
+
+#the confussion matrix 
+y_pred = model.predict(X_test) 
+conf_matrix = confusion_matrix(Y_test, y_pred)
+disp = ConfusionMatrixDisplay(conf_matrix, display_labels=['0','1'])
+plt.figure(figsize=(8,6))
+plt.title("Confusion Matrix")
+disp.plot(cmap=plt.cm.Reds)
+plt.show() # we display the confusion matrix
